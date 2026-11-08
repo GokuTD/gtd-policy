@@ -32,7 +32,7 @@
 
 <header>
   <h1>GTD TV Studio — Política de Privacidad</h1>
-  <p>Fecha de entrada en vigor: 10 de mayo de 2026 · Última actualización: 28 de junio de 2026</p>
+  <p>Fecha de entrada en vigor: 10 de mayo de 2026 · Última actualización: 8 de noviembre de 2026</p>
   <div class="lang">
     <a href="index.html">English</a>
     <a class="active" href="es.html">Español</a>
@@ -41,20 +41,19 @@
 
 <p>Esta página cubre <strong>GTD Launcher</strong>, <strong>GTD Plugin for Emby</strong> y <strong>GTD Setup</strong> (en adelante, <em>"las apps"</em>), todas desarrolladas y publicadas por <strong>GTD TV Studio</strong>.</p>
 
-<p>Versión corta: <strong>no recogemos, transmitimos ni vendemos datos personales.</strong> Todo lo que configuras se queda en tu dispositivo. El launcher sí envía reportes anónimos de crashes y telemetría básica de uso al servicio Firebase de Google para arreglar bugs y entender qué funciones se usan — nunca contenido de tu biblioteca, búsquedas ni credenciales. Las funciones opcionales que hablan con terceros (Google Drive, Emby, TMDB, APIs de fútbol, el widget del tiempo, la búsqueda de YouTube) solo lo hacen cuando <em>tú</em> las activas o usas, y tú controlas las credenciales.</p>
+<p>Versión corta: <strong>no recogemos, transmitimos ni vendemos datos personales.</strong> Todo lo que configuras se queda en tu dispositivo. El launcher y el plugin sí envían reportes anónimos de crashes al servicio Firebase Crashlytics de Google para arreglar bugs — nunca contenido de tu biblioteca, búsquedas ni credenciales. Las funciones opcionales que hablan con terceros (Google Drive, Emby, TMDB, APIs de fútbol, el widget del tiempo, la búsqueda de YouTube, el asistente con Google Gemini) solo lo hacen cuando <em>tú</em> las activas o usas, y tú controlas las credenciales.</p>
 
 <h2>1. Datos que recogemos sobre ti</h2>
 
-<p>El <strong>GTD Launcher</strong> usa <strong>Firebase Crashlytics</strong> y <strong>Firebase Analytics</strong> para recibir diagnósticos anónimos de crashes y telemetría básica de uso. El <strong>GTD Plugin for Emby</strong> y el complemento <strong>GTD Setup</strong> no incluyen ninguno de los dos y no recogen nada.</p>
+<p>El <strong>GTD Launcher</strong> y el <strong>GTD Plugin for Emby</strong> usan <strong>Firebase Crashlytics</strong> para recibir diagnósticos anónimos de crashes. Ninguna de las apps usa analítica de uso ni identificadores de publicidad. El complemento <strong>GTD Setup</strong> no recoge nada.</p>
 
-<p>Lo que se transmite desde el launcher:</p>
+<p>Lo que se transmite:</p>
 
 <ul>
-  <li><strong>Crashlytics</strong> — cuando la app crashea: stack trace, volcado de crash nativo, fabricante + modelo del dispositivo, versión de Android, memoria libre en el momento del crash, versión de la app, un UUID anónimo de instalación (se regenera al desinstalar). Sin cuenta, sin email, sin contenido de biblioteca, sin queries de búsqueda.</li>
-  <li><strong>Analytics</strong> — ID anónimo de la instancia de la app, país (derivado de la IP, no se guarda), eventos de apertura / sesión, versión de la app, versión del SO, marca + modelo del dispositivo. Usado para ver cosas como "cuántos usuarios actualizaron a la última versión" o "se está usando realmente la nueva pantalla de search". Sin identificadores personales.</li>
+  <li><strong>Crashlytics</strong> — cuando la app crashea (o, en el launcher, cuando la interfaz se queda congelada unos segundos): stack trace, volcado de crash nativo, fabricante + modelo del dispositivo, versión de Android, memoria libre en ese momento, versión de la app, la última tecla del mando pulsada y un UUID anónimo de instalación (se regenera al desinstalar). Sin cuenta, sin email, sin contenido de biblioteca, sin queries de búsqueda.</li>
 </ul>
 
-<p>Ambos se pueden desactivar a nivel de sistema operativo en <em>Ajustes → Privacidad → Uso y diagnóstico</em> en Android TV. Aún no hay un toggle dentro de la app — puede que añadamos uno.</p>
+<p>Se puede desactivar a nivel de sistema operativo en <em>Ajustes → Privacidad → Uso y diagnóstico</em> en Android TV.</p>
 
 <h2>2. Datos que las apps guardan en tu dispositivo</h2>
 
@@ -76,7 +75,8 @@
   <tr><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td><td>Hablar con tu servidor Emby, las APIs opcionales TMDB / fútbol, Google Play Billing, el widget del tiempo (ubicación aproximada a partir de tu IP), la búsqueda de YouTube y (solo si lo activas) la copia a Google Drive</td></tr>
   <tr><td><code>WRITE_EPG_DATA</code> / <code>READ_TV_LISTINGS</code></td><td>Publicar y leer los canales de la pantalla de inicio (las filas que ves en el launcher)</td></tr>
   <tr><td><code>POST_NOTIFICATIONS</code></td><td>Notificaciones de inicio y goles de partidos de fútbol (solo si las activas)</td></tr>
-  <tr><td><code>FOREGROUND_SERVICE</code></td><td>Polling de partidos de fútbol en directo para que la notificación de gol se dispare con fiabilidad</td></tr>
+  <tr><td><code>FOREGROUND_SERVICE</code></td><td>Sincronizar los canales de la pantalla de inicio y mantener la conexión con tu servidor Emby para mandar al reproductor Oppo / barra de sonido de tu red lo que pides reproducir</td></tr>
+  <tr><td><code>RECORD_AUDIO</code> (launcher)</td><td>Búsqueda por voz. Solo se graba cuando pulsas el botón del micrófono; el audio se envía a Google Gemini para entender lo que pides (ver §4) y no se guarda</td></tr>
   <tr><td><code>BIND_VOICE_INTERACTION</code></td><td>Suprime el overlay del Asistente del sistema para que el flujo de búsqueda/voz del propio launcher pueda ejecutarse</td></tr>
   <tr><td><code>BIND_DREAM_SERVICE</code></td><td>Provee el salvapantallas opcional con backdrops de Emby + vídeos Aerial</td></tr>
   <tr><td>AccessibilityService</td><td>Solo funciones opcionales: control remoto del Oppo, detección de inactividad, remapeo de botones del mando. El servicio no lee contenido de pantalla más allá de detectar las teclas que pulsas</td></tr>
@@ -96,12 +96,14 @@
   <li><strong>El tiempo</strong> (launcher, opcional) — si activas el widget del tiempo, el launcher obtiene tu ubicación <em>aproximada</em> a partir de tu dirección IP vía <a href="https://ipwho.is">ipwho.is</a> (por HTTPS) y la previsión de <a href="https://open-meteo.com">Open-Meteo</a>. Sin GPS / ubicación precisa, sin cuenta. Desactiva el widget para detenerlo.</li>
   <li><strong>YouTube</strong> (launcher) — al usar la búsqueda, tu consulta se envía a YouTube (Google) para devolver resultados. No se usa ninguna cuenta. Regulado por <a href="https://policies.google.com/privacy">la política de privacidad de Google</a>.</li>
   <li><strong>Apple Aerials</strong> — el salvapantallas obtiene vídeos 4K de naturaleza disponibles públicamente alojados por Apple. Sin cuenta, sin identificador.</li>
-  <li><strong>Firebase Crashlytics + Firebase Analytics</strong> (solo launcher) — servicios de reporte de crashes y analítica básica de uso de Google, usados para arreglar bugs y entender qué funciones se usan. Los datos son anónimos (ver §1 para los campos exactos). Regulado por <a href="https://firebase.google.com/support/privacy">la política de privacidad de Firebase de Google</a>.</li>
+  <li><strong>Google Gemini</strong> (asistente y búsqueda) — cuando buscas por voz o escribes una búsqueda en lenguaje natural, el plugin envía el audio o el texto a la API de Gemini de Google para entender lo que pides (título, género, «pon…»). No se envía ninguna cuenta ni nada de tu biblioteca más allá de la propia consulta. Regulado por <a href="https://policies.google.com/privacy">la política de privacidad de Google</a> y <a href="https://ai.google.dev/gemini-api/terms">los términos de la API de Gemini</a>.</li>
+  <li><strong>Tráileres</strong> (plugin) — para encontrar el tráiler de una peli se envía su título a TMDB y, si pones tu clave, a la API de datos de YouTube. El tráiler se abre en la app de YouTube.</li>
+  <li><strong>Firebase Crashlytics</strong> (launcher y plugin) — servicio de reporte de crashes de Google, usado para arreglar bugs. Los datos son anónimos (ver §1 para los campos exactos). Regulado por <a href="https://firebase.google.com/support/privacy">la política de privacidad de Firebase de Google</a>.</li>
 </ul>
 
 <h2>5. Datos que vendemos o compartimos</h2>
 
-<p><strong>Nada con fines publicitarios ni con personas.</strong> La telemetría de crashes + uso descrita en §1 la procesa el pipeline de Firebase de Google estrictamente con el fin de mejorar el launcher. Nunca vendemos, compartimos, licenciamos ni cedemos datos a ningún otro tercero con fines publicitarios o analíticos.</p>
+<p><strong>Nada con fines publicitarios ni con personas.</strong> Los reportes de crashes descritos en §1 los procesa Firebase de Google estrictamente con el fin de arreglar las apps, y las consultas al asistente las procesa Google Gemini solo para responderlas. Nunca vendemos, compartimos, licenciamos ni cedemos datos a ningún otro tercero con fines publicitarios o analíticos.</p>
 
 <h2>6. Menores</h2>
 
@@ -109,7 +111,7 @@
 
 <h2>7. Tus derechos</h2>
 
-<p>La telemetría de crashes + uso (ver §1) está ligada solo a un UUID anónimo de instalación y a un ID anónimo de instancia de la app — ambos se regeneran cada vez que desinstalas y reinstalas, así que no hay vínculo persistente con tu identidad. Puedes borrar todo desinstalando la app; para la función de copia en la nube, borra el archivo JSON de la carpeta de app de tu propio Google Drive. No tenemos ningún otro dato personal tuyo, así que no hay nada más que podamos eliminar, exportar o corregir por nuestra parte.</p>
+<p>Los reportes de crashes (ver §1) están ligados solo a un UUID anónimo de instalación, que se regenera cada vez que desinstalas y reinstalas, así que no hay vínculo persistente con tu identidad. Puedes borrar todo desinstalando la app; para la función de copia en la nube, borra el archivo JSON de la carpeta de app de tu propio Google Drive. No tenemos ningún otro dato personal tuyo, así que no hay nada más que podamos eliminar, exportar o corregir por nuestra parte.</p>
 
 <h2>8. Cambios a esta política</h2>
 

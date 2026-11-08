@@ -32,7 +32,7 @@
 
 <header>
   <h1>GTD TV Studio — Privacy Policy</h1>
-  <p>Effective date: 10 May 2026 · Last updated: 28 June 2026</p>
+  <p>Effective date: 10 May 2026 · Last updated: 8 November 2026</p>
   <div class="lang">
     <a class="active" href="index.html">English</a>
     <a href="es.html">Español</a>
@@ -41,20 +41,19 @@
 
 <p>This page covers <strong>GTD Launcher</strong>, <strong>GTD Plugin for Emby</strong> and <strong>GTD Setup</strong> (collectively, <em>"the apps"</em>), all developed and published by <strong>GTD TV Studio</strong>.</p>
 
-<p>Short version: <strong>we do not collect, transmit or sell any personal data.</strong> Everything you configure stays on your device. The launcher does send anonymous crash reports and basic app-usage telemetry to Google's Firebase service so we can fix bugs and understand which features are used — never any content of your library, searches or credentials. Optional features that talk to third parties (Google Drive, Emby, TMDB, football APIs, the weather widget, YouTube search) only do so when <em>you</em> enable or use them, and you control the credentials.</p>
+<p>Short version: <strong>we do not collect, transmit or sell any personal data.</strong> Everything you configure stays on your device. The launcher and the plugin do send anonymous crash reports to Google's Firebase Crashlytics service so we can fix bugs — never any content of your library, searches or credentials. Optional features that talk to third parties (Google Drive, Emby, TMDB, football APIs, the weather widget, YouTube search, the Google Gemini assistant) only do so when <em>you</em> enable or use them, and you control the credentials.</p>
 
 <h2>1. Data we collect about you</h2>
 
-<p>The <strong>GTD Launcher</strong> uses <strong>Firebase Crashlytics</strong> and <strong>Firebase Analytics</strong> to receive anonymous crash diagnostics and basic usage telemetry. The <strong>GTD Plugin for Emby</strong> and the <strong>GTD Setup</strong> companion include neither and collect nothing.</p>
+<p>The <strong>GTD Launcher</strong> and the <strong>GTD Plugin for Emby</strong> use <strong>Firebase Crashlytics</strong> to receive anonymous crash diagnostics. None of the apps uses usage analytics or advertising identifiers. The <strong>GTD Setup</strong> companion collects nothing.</p>
 
-<p>What's transmitted from the launcher:</p>
+<p>What's transmitted:</p>
 
 <ul>
-  <li><strong>Crashlytics</strong> — when the app crashes: stack trace, native crash dump, device manufacturer + model, Android version, free memory at the time of the crash, app version, an anonymous installation UUID (regenerated when you uninstall). No account, no email, no library content, no search queries.</li>
-  <li><strong>Analytics</strong> — anonymous app-instance ID, country (derived from IP, not stored), app open / session events, app version, OS version, device brand + model. Used to see things like "how many users updated to the latest version" or "is the new search screen actually used". No personal identifiers.</li>
+  <li><strong>Crashlytics</strong> — when the app crashes (or, in the launcher, when the interface freezes for a few seconds): stack trace, native crash dump, device manufacturer + model, Android version, free memory at that moment, app version, the last remote key pressed and an anonymous installation UUID (regenerated when you uninstall). No account, no email, no library content, no search queries.</li>
 </ul>
 
-<p>Both can be disabled at the OS level via <em>Settings → Privacy → Usage &amp; diagnostics</em> on Android TV. There is no in-app toggle yet — we may add one.</p>
+<p>It can be disabled at the OS level via <em>Settings → Privacy → Usage &amp; diagnostics</em> on Android TV.</p>
 
 <h2>2. Data the apps store on your device</h2>
 
@@ -76,7 +75,8 @@
   <tr><td><code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code></td><td>Talking to your Emby server, optional TMDB / football APIs, Google Play Billing, the weather widget (approximate location from your IP), YouTube search, and (only if you enable it) Google Drive backup</td></tr>
   <tr><td><code>WRITE_EPG_DATA</code> / <code>READ_TV_LISTINGS</code></td><td>Publishing and reading the home-screen channels (the rows you see on the launcher)</td></tr>
   <tr><td><code>POST_NOTIFICATIONS</code></td><td>Football match start / goal notifications (only if you enable them)</td></tr>
-  <tr><td><code>FOREGROUND_SERVICE</code></td><td>Live football match polling so the goal notification fires reliably</td></tr>
+  <tr><td><code>FOREGROUND_SERVICE</code></td><td>Syncing the home-screen channels and keeping the connection to your Emby server so what you ask to play can be sent to the Oppo player / soundbar on your network</td></tr>
+  <tr><td><code>RECORD_AUDIO</code> (launcher)</td><td>Voice search. Audio is only recorded when you press the microphone button; it is sent to Google Gemini to understand your request (see §4) and is not stored</td></tr>
   <tr><td><code>BIND_VOICE_INTERACTION</code></td><td>Suppresses the system Assistant overlay so the launcher's own search/voice flow can run</td></tr>
   <tr><td><code>BIND_DREAM_SERVICE</code></td><td>Provides the optional Emby-backdrops + Aerial screensaver</td></tr>
   <tr><td>AccessibilityService</td><td>Optional features only: Oppo remote control, idle detection, custom remote-button mapping. The service does not read screen content beyond detecting key events you press</td></tr>
@@ -96,12 +96,14 @@
   <li><strong>Weather</strong> (launcher, optional) — if you enable the weather widget, the launcher looks up your <em>approximate</em> location from your IP address via <a href="https://ipwho.is">ipwho.is</a> (over HTTPS) and fetches the forecast from <a href="https://open-meteo.com">Open-Meteo</a>. No GPS / precise location, no account. Disable the widget to stop this.</li>
   <li><strong>YouTube</strong> (launcher) — when you use search, your query is sent to YouTube (Google) to return results. No account is used. Governed by <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</li>
   <li><strong>Apple Aerials</strong> — the screensaver fetches publicly-available 4K nature videos hosted by Apple. No account, no identifier.</li>
-  <li><strong>Firebase Crashlytics + Firebase Analytics</strong> (launcher only) — Google's crash-reporting and basic-usage-analytics services, used to fix bugs and understand which features are used. Data is anonymous (see §1 for the exact fields). Governed by <a href="https://firebase.google.com/support/privacy">Google's Firebase Privacy Policy</a>.</li>
+  <li><strong>Google Gemini</strong> (assistant and search) — when you search by voice or type a natural-language search, the plugin sends the audio or text to Google's Gemini API to understand your request (title, genre, "play…"). No account and nothing from your library beyond the query itself is sent. Governed by <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>.</li>
+  <li><strong>Trailers</strong> (plugin) — to find a movie's trailer its title is sent to TMDB and, if you add your key, to the YouTube Data API. The trailer opens in the YouTube app.</li>
+  <li><strong>Firebase Crashlytics</strong> (launcher and plugin) — Google's crash-reporting service, used to fix bugs. Data is anonymous (see §1 for the exact fields). Governed by <a href="https://firebase.google.com/support/privacy">Google's Firebase Privacy Policy</a>.</li>
 </ul>
 
 <h2>5. Data we sell or share</h2>
 
-<p><strong>Nothing for advertising or to humans.</strong> The crash + usage telemetry described in §1 is processed by Google's Firebase pipeline strictly for the purpose of improving the launcher. We never sell, share, license or hand-off data to any other third party for advertising or analytics.</p>
+<p><strong>Nothing for advertising or to humans.</strong> The crash reports described in §1 are processed by Google's Firebase strictly to fix the apps, and assistant queries are processed by Google Gemini only to answer them. We never sell, share, license or hand-off data to any other third party for advertising or analytics.</p>
 
 <h2>6. Children</h2>
 
@@ -109,7 +111,7 @@
 
 <h2>7. Your rights</h2>
 
-<p>The crash + usage telemetry (see §1) is keyed only to an anonymous installation UUID and an anonymous app-instance ID — both regenerate every time you uninstall and reinstall, so there's no persistent link to your identity. You can wipe everything by uninstalling the app; for the cloud-backup feature, delete the JSON file from your own Google Drive's app folder. We hold no other personal data about you, so there's nothing else to delete, export or correct on our side.</p>
+<p>Crash reports (see §1) are keyed only to an anonymous installation UUID, which regenerates every time you uninstall and reinstall, so there's no persistent link to your identity. You can wipe everything by uninstalling the app; for the cloud-backup feature, delete the JSON file from your own Google Drive's app folder. We hold no other personal data about you, so there's nothing else to delete, export or correct on our side.</p>
 
 <h2>8. Changes to this policy</h2>
 
