@@ -1,32 +1,14 @@
 {
-  "launcher": 113,
-  "plugin": 35,
-  "launcher_name": "2.2.10",
-  "plugin_name": "1.3.13",
+  "launcher": 115,
+  "plugin": 37,
+  "launcher_name": "2.3.1",
+  "plugin_name": "1.4.1",
   "launcher_notes": {
-    "en": "- Fixed: CSS wallpaper themes showed a black screen with no background and no info card. Football wallpapers were affected too.\n- The wallpaper now refreshes without competing with your remote, so the focus no longer jumps ahead while you browse.",
-    "es": "- Arreglado: los temas de fondo CSS salían en negro, sin fondo ni tarjeta de información. También afectaba a los fondos de fútbol.\n- El fondo se refresca sin competir con el mando, así que el foco ya no pega saltos mientras navegas.",
-    "de": "- Behoben: CSS-Hintergrundthemen zeigten einen schwarzen Bildschirm ohne Hintergrund und ohne Infokarte. Auch Fußball-Hintergründe waren betroffen.\n- Der Hintergrund aktualisiert sich jetzt, ohne mit der Fernbedienung zu konkurrieren: Der Fokus springt beim Blättern nicht mehr vor.",
-    "fr": "- Corrigé : les thèmes de fond CSS affichaient un écran noir, sans fond ni fiche d'information. Les fonds football étaient aussi touchés.\n- Le fond se rafraîchit sans concurrencer la télécommande : le focus ne saute plus pendant la navigation.",
-    "it": "- Risolto: i temi di sfondo CSS mostravano uno schermo nero, senza sfondo né scheda informativa. Anche gli sfondi calcio erano interessati.\n- Lo sfondo si aggiorna senza competere con il telecomando: il focus non salta più mentre navighi.",
-    "pl": "- Naprawiono: motywy tapet CSS pokazywały czarny ekran, bez tła i bez karty z informacjami. Dotyczyło to też tapet piłkarskich.\n- Tapeta odświeża się bez rywalizacji z pilotem, więc fokus nie przeskakuje już podczas przeglądania.",
-    "pt": "- Corrigido: os temas de fundo CSS mostravam um ecrã preto, sem fundo nem cartão de informação. Os fundos de futebol também eram afetados.\n- O fundo atualiza-se sem competir com o comando, por isso o foco já não salta enquanto navega.",
-    "ro": "- Remediat: temele de fundal CSS afișau un ecran negru, fără fundal și fără cardul cu informații. Erau afectate și fundalurile de fotbal.\n- Fundalul se reîmprospătează fără să concureze cu telecomanda, așa că focusul nu mai sare în timp ce navighezi.",
-    "ru": "- Исправлено: CSS-темы фона показывали чёрный экран без фона и без карточки с информацией. Это касалось и футбольных фонов.\n- Фон обновляется, не конкурируя с пультом, поэтому фокус больше не перескакивает при навигации.",
-    "uk": "- Виправлено: CSS-теми фону показували чорний екран без фону та без картки з інформацією. Це стосувалося й футбольних фонів.\n- Фон оновлюється, не конкуруючи з пультом, тож фокус більше не перестрибує під час навігації.",
-    "zh": "- 修复：CSS 壁纸主题显示为黑屏，没有背景也没有信息卡片。足球壁纸同样受影响。\n- 壁纸刷新不再与遥控器争抢，浏览时焦点不会再往前跳。"
+    "en": "- Easier to read permissions assistant, on any background.\n- New default glass (Liquid) and clearer dialogs.\n- \"View details\" when you hold OK on a cover.\n- New icons in the inputs panel.\n- Details page: clearer watched/unwatched icons; the versions panel no longer loses focus.\n- When a new movie arrives in a row, focus goes straight to it.\n- Plus lots of small fixes.",
+    "es": "- Asistente de permisos más fácil de leer, sobre cualquier fondo.\n- Nuevo cristal de serie (Líquido) y avisos más claros.\n- «Ver ficha» al mantener OK en una carátula.\n- Iconos nuevos en el panel de entradas.\n- Ficha: iconos de visto y no visto más claros; el panel de versiones ya no pierde el foco.\n- Cuando llega una peli nueva a una fila, el foco va directo a ella.\n- Y muchos arreglos pequeños."
   },
   "plugin_notes": {
-    "en": "- Dolby Vision profile 7 films (UHD Blu-ray remuxes) now play on devices without Dolby Vision: you get the picture in HDR10 instead of sound only.\n- The \"This device can't handle this video track\" warning no longer shows when the video is actually playing.",
-    "es": "- Las películas en Dolby Vision perfil 7 (remux de Blu-ray UHD) ya se ven en aparatos sin Dolby Vision: sale la imagen en HDR10 en vez de solo el sonido.\n- El aviso \"Este dispositivo no puede con esta pista de vídeo\" ya no sale cuando el vídeo sí se está reproduciendo.",
-    "de": "- Filme in Dolby Vision Profil 7 (UHD-Blu-ray-Remuxes) laufen jetzt auch auf Geräten ohne Dolby Vision: Bild in HDR10 statt nur Ton.\n- Der Hinweis „Dieses Gerät kann diese Videospur nicht wiedergeben“ erscheint nicht mehr, wenn das Video tatsächlich läuft.",
-    "fr": "- Les films en Dolby Vision profil 7 (remux Blu-ray UHD) se lisent désormais sur les appareils sans Dolby Vision : l'image s'affiche en HDR10 au lieu du son seul.\n- L'avertissement « Cet appareil ne peut pas lire cette piste vidéo » n'apparaît plus quand la vidéo est bien en lecture.",
-    "it": "- I film in Dolby Vision profilo 7 (remux Blu-ray UHD) ora si vedono anche sui dispositivi senza Dolby Vision: immagine in HDR10 invece del solo audio.\n- L'avviso \"Questo dispositivo non può riprodurre questa traccia video\" non compare più quando il video è davvero in riproduzione.",
-    "pl": "- Filmy w Dolby Vision profil 7 (remuksy Blu-ray UHD) działają teraz na urządzeniach bez Dolby Vision: obraz w HDR10 zamiast samego dźwięku.\n- Ostrzeżenie „To urządzenie nie obsługuje tej ścieżki wideo” nie pojawia się już, gdy wideo faktycznie jest odtwarzane.",
-    "pt": "- Os filmes em Dolby Vision perfil 7 (remux de Blu-ray UHD) já se veem em aparelhos sem Dolby Vision: imagem em HDR10 em vez de só o som.\n- O aviso \"Este dispositivo não consegue reproduzir esta faixa de vídeo\" já não aparece quando o vídeo está mesmo a reproduzir.",
-    "ro": "- Filmele în Dolby Vision profil 7 (remux Blu-ray UHD) se văd acum și pe dispozitive fără Dolby Vision: imagine în HDR10 în loc de doar sunet.\n- Avertismentul „Acest dispozitiv nu poate reda această pistă video” nu mai apare când videoclipul chiar rulează.",
-    "ru": "- Фильмы в Dolby Vision профиля 7 (ремуксы UHD Blu-ray) теперь идут на устройствах без Dolby Vision: картинка в HDR10 вместо одного звука.\n- Предупреждение «Это устройство не может воспроизвести эту видеодорожку» больше не появляется, когда видео на самом деле идёт.",
-    "uk": "- Фільми в Dolby Vision профілю 7 (ремукси UHD Blu-ray) тепер ідуть на пристроях без Dolby Vision: зображення в HDR10 замість лише звуку.\n- Попередження «Цей пристрій не може відтворити цю відеодоріжку» більше не з'являється, коли відео насправді відтворюється.",
-    "zh": "- 杜比视界 Profile 7 的影片（UHD 蓝光 remux）现在可在不支持杜比视界的设备上播放：以 HDR10 显示画面，而不再只有声音。\n- 视频确实在播放时，不再显示\"此设备无法播放该视频轨道\"的提示。"
+    "en": "- \"View details\" from the cover menu.\n- Player: the title shows when a movie has no logo, and logos come out at a similar size.\n- Season and episode in your language (S1:E4).\n- Fixed a crash when turning on the TV on Android 15.",
+    "es": "- «Ver ficha» desde el menú de la carátula.\n- Reproductor: el título se ve cuando la peli no tiene logo, y los logos salen a un tamaño parecido.\n- Temporada y episodio en tu idioma.\n- Arreglado un cierre al encender la tele en Android 15."
   }
 }
